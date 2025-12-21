@@ -19,9 +19,9 @@ class CreateStudentsTable extends Migration
         $table->string('nisn')->unique();
         $table->string('email')->unique();
         $table->string('school_origin');
-        $table->enum('status', ['pending','accepted','rejected'])->default('pending');
         $table->timestamps();
         $table->softDeletes();
+        $table->enum('status', ['pending','approved','rejected'])->default('pending');
     });
 }
 

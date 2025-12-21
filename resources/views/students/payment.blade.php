@@ -1,27 +1,47 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container card my-5 py-4">
-        <div class="card-body">
-            <h5 class="text-center">Selesaikan Pembayaran</h5>
-            <img src="{{ asset('storage/' . $form['Payment']['qrcode']) }}" alt=""
-                class="d-block mx-auto my-4">
-            <div class="w-25 d-block mx-auto mb-4">
-                <table class="w-100 text-center">
-                </table>
-                <hr>
-                @php
-                    $price = $form['total_price'] + ($form['service_fee']);
-                @endphp
-                <div class="d-flex justify-content-end">
-                    <b>Rp. {{ number_format($price, 0, ',', '.') }}</b>
-                </div>
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh">
+    <div class="bg-white p-4 rounded shadow text-center" style="width:360px">
+
+        <h4>💳 Pembayaran PPDB</h4>
+        <p>Atas nama <strong>{{ $student->name }}</strong></p>
+
+        <hr>
+
+        {{-- ================== SUDAH BAYAR ================== --}}
+        @if(request()->has('done'))
+
+            <div class="alert alert-success">
+                Pembayaran sudah berhasil
             </div>
-            <form action="{{ route('payment.update', $form['id']) }}" method="POST">
+
+            <a href="{{ route('students.export-pdf', $student->id) }}"
+               class="btn btn-outline-success w-100 mb-2">
+                ⬇️ Download Bukti Pembayaran (PDF)
+            </a>
+
+            <a href="{{ route('home') }}"
+               class="btn btn-primary w-100">
+                ⬅️ Kembali ke Halaman Utama
+            </a>
+
+        {{-- ================== BELUM BAYAR ================== --}}
+        @else
+
+            <img src="{{ $qrUrl }}" width="220" class="mb-3">
+
+            <p class="text-muted">Scan QR untuk melakukan pembayaran</p>
+
+            <form method="POST" action="{{ route('students.payment.confirm', $student->id) }}">
                 @csrf
-                @method('PATCH')
-                <button type="submit" class="btn btn-primary btn-block btn-lg">Sudah Dibayar</button>
+                <button type="submit" class="btn btn-success w-100 mt-3">
+                    Sudah Melaksanakan Pembayaran
+                </button>
             </form>
-        </div>
+
+        @endif
+
     </div>
+</div>
 @endsection

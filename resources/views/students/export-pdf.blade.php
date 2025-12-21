@@ -1,35 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title> ppdb</title>
+    <meta charset="utf-8">
+    <title>Bukti Pembayaran</title>
     <style>
-        .ticket-wrapper {
-            margin-left: 20%;
-            width: 50%;
-            margin-top: 5%;
+        body {
+            font-family: Arial, sans-serif;
         }
-        .ticket {
-            width: 100%;
-            margin-bottom: 20px;
+        .box {
+            border: 1px solid #000;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <div class="ticket-wrapper">
-        @foreach ($ticket['payment'] as $form )
-            <div class="ticket">
-                <div style="text-align: right;">
-                    <b>{{ $student['form']['name'] }}</b>
-                </div>
-                <hr>
-                {{-- toArray --}}
-                <p>Tanggal : {{ \Carbon\Carbon::parse($student['student_payment'])->format('d F, Y') }}</p>
-            </div>
-            <hr style="margin-bottom: 20px">
-        @endforeach
-    </div>
+
+<div class="box">
+    <h2>Bukti Pembayaran PPDB</h2>
+
+    <p><strong>Nama:</strong> {{ $student->name }}</p>
+    <p><strong>NISN:</strong> {{ $student->nisn }}</p>
+    <p><strong>Email:</strong> {{ $student->email }}</p>
+    <p><strong>Tanggal:</strong> {{ $date }}</p>
+
+    <hr>
+
+    <p>Status Pembayaran: <strong>LUNAS</strong></p>
+
+    <br>
+    <p>Terima kasih telah melakukan pembayaran.</p>
+</div>
+
 </body>
 </html>

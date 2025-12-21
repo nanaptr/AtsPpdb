@@ -42,8 +42,19 @@ class StudentPPDBController extends Controller
 
         // setelah berhasil → redirect ke pembayaran
         //return redirect()->route('success', 'Pendaftaran berhasil! Silakan lanjut ke pembayaran.');
-        return redirect()->route('students.form')->with('success', 'Pengguna berhasil dibuat!');
-        return redirect()->route('students.payments.create', $student->id);
-
+        return redirect()
+    ->route('students.payment.create', $student->id)
+    ->with('success', 'Pendaftaran berhasil, silakan lanjut ke pembayaran');
     }
+    public function up()
+{
+    Schema::create('contacts', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->string('email');
+        $table->text('message');
+        $table->timestamps();
+    });
+}
+
 }

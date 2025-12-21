@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
-    protected $fillable = ['student_id','metode','jumlah','bukti','status'];
+    protected $table = 'payments';
 
-    public function student()
-{
-    return $this->belongsTo(Student::class);
-}
+    protected $fillable = [
+        'nama',
+        'nisn',
+        'nominal',
+        'bukti'
+    ];
 }

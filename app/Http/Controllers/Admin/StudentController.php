@@ -25,6 +25,24 @@ class StudentController extends Controller
         $student = Student::findOrFail($id);
         return view('admin.students.show', compact('student'));
     }
+    public function approve($id)
+{
+    $student = Student::findOrFail($id);
+    $student->status = 'approved';
+    $student->save();
+
+    return redirect()->back()->with('success', 'Siswa berhasil disetujui');
+}
+
+public function reject($id)
+{
+    $student = Student::findOrFail($id);
+    $student->status = 'rejected';
+    $student->save();
+
+    return redirect()->back()->with('success', 'Siswa berhasil ditolak');
+}
+
 
     public function create()
     {

@@ -1,4 +1,4 @@
-<?php
+
 
 namespace App\Http\Controllers;
 
@@ -118,4 +118,21 @@ class StudentController extends Controller
         $student->forceDelete();
         return back()->with('success', 'Data siswa berhasil dihapus permanen!');
     }
+
+    public function payment($id)
+    {
+        $student = Student::findOrFail($id);
+
+        // contoh QR (sesuaikan punyamu)
+        $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=PAYMENT-'.$student->id;
+
+        return view('students.payment', compact('student', 'qrUrl'));
+    }
+
+        public function confirmPayment($id)
+{
+    return redirect()
+        ->route('students.payment', $id)
+        ->with('success', 'Pembayaran berhasil dikonfirmasi');
 }
+    }

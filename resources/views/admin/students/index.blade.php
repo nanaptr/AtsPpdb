@@ -57,6 +57,7 @@
                             <th width="5%">No</th>
                             <th>Nama</th>
                             <th>NISN</th>
+                            <th>Status</th>
                             <th width="25%">Aksi</th>
                         </tr>
                     </thead>
@@ -66,18 +67,44 @@
                             <td class="text-center">{{ $index + 1 }}</td>
                             <td class="fw-semibold">{{ $student->name }}</td>
                             <td>{{ $student->nisn }}</td>
+
+                            {{-- STATUS --}}
+                            <td class="text-center">
+                                @if($student->status == 'pending')
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-clock me-1"></i> Pending
+                                    </span>
+                                @elseif($student->status == 'approved')
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i> Disetujui
+                                    </span>
+                                @elseif($student->status == 'rejected')
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times me-1"></i> Ditolak
+                                    </span>
+                                @else
+                                    <span class="badge bg-secondary">-</span>
+                                @endif
+                            </td>
+
+                            {{-- AKSI --}}
                             <td class="text-center">
 
+                                {{-- DETAIL (SELALU ADA) --}}
                                 <a href="{{ route('admin.students.show', $student->id) }}"
                                    class="btn btn-info btn-sm text-white">
                                     <i class="fas fa-eye"></i>
                                 </a>
 
-                                <a href="{{ route('admin.students.edit', $student->id) }}"
-                                   class="btn btn-warning btn-sm text-white">
-                                    <i class="fas fa-edit"></i>
-                                </a>
+                                {{-- EDIT (HANYA SAAT PENDING) --}}
+                                @if($student->status == 'pending')
+                                    <a href="{{ route('admin.students.edit', $student->id) }}"
+                                       class="btn btn-warning btn-sm text-white">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                @endif
 
+                                {{-- HAPUS --}}
                                 <form action="{{ route('admin.students.destroy', $student->id) }}"
                                       method="POST"
                                       class="d-inline">
@@ -93,7 +120,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">
+                            <td colspan="5" class="text-center text-muted py-4">
                                 <i class="fas fa-folder-open fa-2x mb-2"></i>
                                 <br> Belum ada data siswa
                             </td>

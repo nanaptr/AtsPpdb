@@ -5,11 +5,12 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\PpdbController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\AuthController;
-// use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\StudentPPDBController;
 use App\Http\Controllers\ContactController;
+
 
 // Home
 Route::get('/', function () {
@@ -21,12 +22,17 @@ Route::post('/contact/send', [ContactController::class, 'store'])->name('contact
 // FORM PENDAFTARAN
 Route::get('/pendaftaran', [StudentPPDBController::class, 'create'])->name('students.form');
 Route::post('/pendaftaran', [StudentPPDBController::class, 'store'])->name('students.store');
+//contact
+Route::post('/contact/send', [ContactController::class, 'store'])
+    ->name('contact.send');
+// PAYMENT
+Route::get('/students/{student}/payment', [PaymentController::class, 'create'])
+    ->name('students.payment.create');
 
-
-// PEMBAYARAN (PUBLIC)
-Route::post('/barcode', [StudentPPDBController::class, 'createBarcode'])->name('barcode');
-Route::get('/pembayaran/{id}', [StudentPPDBController::class, 'paymentPage'])->name('payment.show');
-Route::post('/pembayaran/create', [StudentPPDBController::class, 'createPayment'])->name('payment.store');
+Route::post('/students/{student}/payment/confirm', [PaymentController::class, 'confirm'])
+    ->name('students.payment.confirm');
+    Route::get('/students/{student}/payment/pdf', [PaymentController::class, 'downloadPdf'])
+    ->name('students.export-pdf');
 
 // DOKUMEN (PUBLIC FRONT)
 Route::get('/dokumen/{student}', [DocumentController::class, 'show'])->name('document.show');
@@ -55,6 +61,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Route::resource('students', AdminStudentController::class);
     Route::resource('students', AdminStudentController::class);
+    Route::post('/students/{id}/approve', [AdminStudentController::class, 'approve'])
+    ->name('students.approve');
+    Route::post('/students/{id}/reject', [AdminStudentController::class, 'reject'])
+    ->name('students.reject');
 
    // Route::get('/students/{student}', [AdminStudentController::class, 'show']) ->name('admin.students.show');
     //Route::resource('students', AdminStudentController::class) ->except(['show']);

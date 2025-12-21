@@ -4,11 +4,7 @@
 <div class="container py-5">
     <h2 class="fw-bold mb-4">Formulir Pendaftaran PPDB</h2>
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    <form action="{{ route('students.store') }}" method="POST">
+    <form action="{{ route('students.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="row g-3">
@@ -20,7 +16,7 @@
 
             <div class="col-md-6">
                 <label>NISN</label>
-                <input type="text" name="nisn" class="form-control" required>
+                <input type="number" name="nisn" max="19" class="form-control" required>
             </div>
 
             <div class="col-md-6">
@@ -44,63 +40,31 @@
 
             <div class="col-md-6">
                 <label>Email</label>
-                <input type="email" name="email" class="form-control">
+                <input type="email" name="email" class="form-control" required>
             </div>
 
             <div class="col-md-6">
                 <label>No HP</label>
-                <input type="number" name="no_hp" class="form-control">
-            </div>
-            <div class="col-6">
-                <label for="document" class="form-label">Document</label>
-                <input type="file" name="document" id="document"
-                    class="form-control @error('document') is-invalid @enderror">
-                @error('document')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
+                <input type="number" name="no_hp" max="18" class="form-control" required>
             </div>
 
+            <div class="col-md-6">
+                <label>Dokumen</label>
+                <input type="file" name="document" class="form-control">
+            </div>
 
-            <div class="col-md-12">
+            <div class="col-md-6">
+                <label>Asal Sekolah </label>
+                <input type="text" name="asal_sekolah" class="form-control" required>
+            </div>
 
             <div class="col-md-12 mt-3">
-                <button type="submit" class="btn-primary w-100">Kirim Pendaftaran</button>
+                <button type="submit" class="btn btn-primary w-100">
+                    Kirim Pendaftaran
+                </button>
             </div>
 
         </div>
     </form>
 </div>
-
-{{-- <input type="hidden" name="student_id" value="{{ $student->id ?? '' }}" id="student_id">
-    <div class="w-100 p-2 text-center fixed-bottom" style="background: #112646; color: white; cursor: pointer"
-        onclick="createQR()">
-        <i class="fa-solid fa-form"></i> Bayar Sekarang
-    </div> --}}
 @endsection
-
-@push('script')
-    <script>
-
-        function createQR() {
-            let data = {
-            _token : "{{ csrf_token() }}",
-            student_id : $('#student_id').val()
-                }
-                $.ajax({
-                    url: "{{ route('barcode') }}",
-                    type: "POST",
-                    data: data,
-                    success: function(response) {
-                        const studentId = response.data.student_id;
-                        window.location.href = `/student/${studentId}/payment`;
-
-                    },
-                    error: function(xhr) {
-                        alert("Terjadi kesalahan saat mengirim data!");
-                        console.log(xhr.responseText);
-
-                    }
-                });
-            }
-    </script>
-@endpush

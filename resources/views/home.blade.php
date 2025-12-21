@@ -217,6 +217,8 @@
             {{-- FORM --}}
             <div class="col-md-7">
                 <div class="p-4 rounded shadow-sm bg-white h-100">
+
+                    {{-- Pesan sukses --}}
                     @if (session('success'))
                         <div class="alert alert-success">{{ session('success') }}</div>
                     @endif
@@ -225,19 +227,47 @@
 
                     <form action="{{ route('contact.send') }}" method="POST">
                         @csrf
+
+                        {{-- Nama --}}
                         <div class="mb-3">
                             <label class="fw-medium mb-1">Nama Lengkap</label>
-                            <input type="text" class="form-control" name="name" required>
+                            <input type="text"
+                                   class="form-control @error('name') is-invalid @enderror"
+                                   name="name"
+                                   value="{{ old('name') }}"
+                                   required>
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
+
+                        {{-- Email --}}
                         <div class="mb-3">
                             <label class="fw-medium mb-1">Email</label>
-                            <input type="email" class="form-control" name="email" required>
+                            <input type="email"
+                                   class="form-control @error('email') is-invalid @enderror"
+                                   name="email"
+                                   value="{{ old('email') }}"
+                                   required>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
+
+                        {{-- Pesan --}}
                         <div class="mb-3">
                             <label class="fw-medium mb-1">Pesan</label>
-                            <textarea class="form-control" name="message" rows="4" required></textarea>
+                            <textarea class="form-control @error('message') is-invalid @enderror"
+                                      name="message"
+                                      rows="4"
+                                      required>{{ old('message') }}</textarea>
+                            @error('message')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                        <button class="btn w-100 fw-semibold text-white" style="background:#1b2cff; padding:10px;">
+
+                        {{-- Tombol Kirim --}}
+                        <button type="submit" class="btn w-100 fw-semibold text-white" style="background:#1b2cff; padding:10px;">
                             Kirim Pesan
                         </button>
                     </form>
